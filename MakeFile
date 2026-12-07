@@ -1,0 +1,26 @@
+CXX := g++
+CXXFLAGS := -std=c++17 -Wall -Wextra -Werror -pedantic
+DEPFLAGS := -MMD -MP
+
+Targets := app
+SRCS := main.cpp LinearModel.cpp
+OBJS := $(SRCS:.cpp=.o)
+DEPS := $(OBJS:.o=.d)
+
+.PHONY: all run clean
+all: $(Targets)
+
+$(Targets): $(OBJS)
+	$(CXX) $(CXXFLAGS) -o $@ $^
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) $(DEPFLAGS) -c $< -o $@
+-include $(DEPS)
+
+run: $(Targets)
+	./$(Targets)
+
+clean:
+	rm -f $(Targets) $(OBJS) $(DEPS)
+
+

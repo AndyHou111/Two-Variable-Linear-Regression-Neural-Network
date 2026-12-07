@@ -1,0 +1,12 @@
+*.o
+*.d
+*.obj
+
+/app
+
+/build/
+
+*.dSYM/
+*.pdb
+
+.DS_Store
